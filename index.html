@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Send til PC</title>
 <style>
-  :root { color-scheme: light dark; }
+  /* Bare "light". Sto det "light dark" her, lovet vi nettleseren at sida takler moerk
+     modus - men alle farger under er hardkodet lyse. Da ble tekst uten egen color satt
+     til nettleserens moerke-modus-hvit, paa hvit bakgrunn. Sprakknappen ble usynlig. */
+  :root { color-scheme: light; }
   body {
     font-family: -apple-system, Segoe UI, Arial, sans-serif; margin: 0; padding: 0;
     color: #1a1a1a; background: #fafafa; line-height: 1.6;
@@ -28,32 +31,35 @@
     display: inline-block; padding: 10px 22px; margin: 6px; border-radius: 8px;
     background: #1a1a1a; color: #fff; text-decoration: none; font-weight: 600;
   }
-  .links a.secondary { background: transparent; color: #1a1a1a; border: 1px solid #1a1a1a; }
   .merk {
     background: #fff8e6; border: 1px solid #e8c46a; border-radius: 8px;
     padding: 14px 18px; margin: 1.6em 0; font-size: 0.95em;
   }
+  .kommer { text-align: center; color: #888; font-size: 0.9em; }
   footer { text-align: center; padding: 30px 20px; color: #888; font-size: 0.85em; }
-  .lang-switch { text-align: center; padding-top: 20px; }
-  .lang-switch button {
-    font: inherit; padding: 6px 14px; margin: 0 4px; border-radius: 20px;
-    border: 1px solid #999; background: #fff; cursor: pointer;
+
+  /* Nedtrekksmeny, ikke knapper. Med to sprak gikk knapper an; med 13 ville de fylt
+     halve skjermen paa en telefon. Samme loesning som i appene. */
+  .sprakvalg { text-align: center; padding: 16px 20px 0; }
+  .sprakvalg select {
+    font: inherit; color: #1a1a1a; background: #fff;
+    padding: 7px 12px; border-radius: 20px; border: 1px solid #999; cursor: pointer;
   }
-  .lang-switch button.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
-  [data-lang]:not(.active) { display: none; }
 </style>
 </head>
 <body>
 
-<div class="lang-switch">
-  <button type="button" onclick="setLang('no')" id="btn-no">Norsk</button>
-  <button type="button" onclick="setLang('en')" id="btn-en">English</button>
+<div class="sprakvalg">
+  <select id="velgSprak" aria-label="Language"></select>
 </div>
 
-<div data-lang="no" class="active">
+<!-- Den norske teksten staar rett i HTML-en med vilje, ikke i tabellen nede i skriptet.
+     To grunner: sida viser noe fornuftig hvis JavaScript er av, og sokemotorer ser ekte
+     innhold. Skriptet leser denne teksten inn som "nb" ved oppstart, saa den finnes
+     fortsatt bare ETT sted og kan ikke komme i utakt med seg selv. -->
 <header>
-  <h1>Send til PC</h1>
-  <p>Send bilder og filer fra mobilen rett til en mappe på PC-en din. Ingen sky, ingen konto, ingenting som passerer en server vi kontrollerer.</p>
+  <h1 data-t="navn">Send til PC</h1>
+  <p data-t="ingress">Send bilder og filer fra mobilen rett til en mappe på PC-en din. Ingen sky, ingen konto, ingenting som passerer en server vi kontrollerer.</p>
   <div>
     <span class="badge">Windows</span>
     <span class="badge">Android</span>
@@ -62,114 +68,96 @@
 </header>
 
 <main>
-  <h2>Hva den gjør</h2>
+  <h2 data-t="h_hva">Hva den gjør</h2>
   <ul>
-    <li><strong>Rett fra telefon til PC.</strong> Filene går over ditt eget nettverk, direkte mellom de to enhetene. Ingenting lastes opp noe sted.</li>
-    <li><strong>Saksmapper som gir mening.</strong> Skriv et registreringsnummer, en adresse eller et ordrenummer — bildene havner i riktig mappe med én gang. Sender flere personer til samme sak, får hver sin undermappe.</li>
-    <li><strong>Tåler at nettet ryker.</strong> Mister telefonen forbindelsen midt i en stor video, fortsetter overføringen der den slapp i stedet for å begynne på nytt.</li>
-    <li><strong>PC-en bekrefter hver fil.</strong> Ingen fil blir synlig i mappa før innholdet er kontrollert. Du får aldri «ferdig» på en fil som ikke kom hel fram.</li>
-    <li><strong>Bare telefoner du selv har sluppet inn.</strong> Paring med en engangskode fra PC-skjermen. Mister du en telefon, fjerner du den fra lista og den mister tilgangen med én gang.</li>
-    <li><strong>13 språk.</strong> Norsk, engelsk, svensk, dansk, finsk, tysk, nederlandsk, polsk, litauisk, ukrainsk, spansk, fransk og italiensk.</li>
+    <li data-t="li1"><strong>Rett fra telefon til PC.</strong> Filene går over ditt eget nettverk, direkte mellom de to enhetene. Ingenting lastes opp noe sted.</li>
+    <li data-t="li2"><strong>Saksmapper som gir mening.</strong> Skriv et registreringsnummer, en adresse eller et ordrenummer — bildene havner i riktig mappe med én gang. Sender flere personer til samme sak, får hver sin undermappe.</li>
+    <li data-t="li3"><strong>Tåler at nettet ryker.</strong> Mister telefonen forbindelsen midt i en stor video, fortsetter overføringen der den slapp i stedet for å begynne på nytt.</li>
+    <li data-t="li4"><strong>PC-en bekrefter hver fil.</strong> Ingen fil blir synlig i mappa før innholdet er kontrollert. Du får aldri «ferdig» på en fil som ikke kom hel fram.</li>
+    <li data-t="li5"><strong>Bare telefoner du selv har sluppet inn.</strong> Paring med en engangskode fra PC-skjermen. Mister du en telefon, fjerner du den fra lista og den mister tilgangen med én gang.</li>
+    <li data-t="li6"><strong>13 språk.</strong> Norsk, engelsk, svensk, dansk, finsk, tysk, nederlandsk, polsk, litauisk, ukrainsk, spansk, fransk og italiensk.</li>
   </ul>
 
-  <h2>Last ned</h2>
-  <p>PC-programmet tar imot bildene. Mobilappene er under arbeid og kommer snart.</p>
+  <h2 data-t="h_last">Last ned</h2>
+  <p data-t="last_intro">PC-programmet tar imot bildene. Mobilappene er under arbeid og kommer snart.</p>
   <div class="links">
-    <a href="https://github.com/fantonaldapps-cmd/send-til-pc/releases/latest/download/SendTilPC-Windows.zip">Last ned for Windows</a>
+    <a href="https://github.com/fantonaldapps-cmd/send-til-pc/releases/latest/download/SendTilPC-Windows.zip" data-t="last_knapp">Last ned for Windows</a>
   </div>
-  <p style="text-align:center; color:#888; font-size:0.9em;">Android og iPhone kommer snart.</p>
+  <p class="kommer" data-t="last_kommer">Android og iPhone kommer snart.</p>
 
-  <div class="merk">
-    <strong>Dette er en tidlig versjon.</strong> Windows-programmet og Android-appen finner
-    hverandre, parer og sender filer med gjenopptagelse. Deling rett fra bildegalleriet er
-    ikke på plass ennå — du åpner appen først og velger bildene der.
-  </div>
+  <div class="merk" data-t="merk"><strong>Dette er en tidlig versjon.</strong> Windows-programmet og Android-appen finner hverandre, parer og sender filer med gjenopptagelse. Deling rett fra bildegalleriet er ikke på plass ennå — du åpner appen først og velger bildene der.</div>
 
-  <h2>Slik kommer du i gang</h2>
+  <h2 data-t="h_igang">Slik kommer du i gang</h2>
   <ul>
-    <li>Pakk ut Windows-mappa og start <code>SendTilPC.exe</code>. Ingen installasjon nødvendig.</li>
-    <li>Velg mappa filene skal lagres i. <strong>Ikke velg noe under Dokumenter, Bilder eller Skrivebord</strong> — Windows' vern mot løsepengevirus blokkerer skriving der, uten å si fra. Programmet oppdager det og forklarer.</li>
-    <li>Svar <strong>ja</strong> når Windows spør om brannmuren, på private nettverk.</li>
-    <li>Trykk «Par ny telefon» og skriv de seks sifrene i appen på telefonen.</li>
+    <li data-t="ig1">Pakk ut Windows-mappa og start <code>SendTilPC.exe</code>. Ingen installasjon nødvendig.</li>
+    <li data-t="ig2">Velg mappa filene skal lagres i. <strong>Ikke velg noe under Dokumenter, Bilder eller Skrivebord</strong> — Windows' vern mot løsepengevirus blokkerer skriving der, uten å si fra. Programmet oppdager det og forklarer.</li>
+    <li data-t="ig3">Svar <strong>ja</strong> når Windows spør om brannmuren, på private nettverk.</li>
+    <li data-t="ig4">Trykk «Par ny telefon» og skriv de seks sifrene i appen på telefonen.</li>
   </ul>
 
-  <h2>Personvern</h2>
-  <p>Bildene dine sendes direkte fra telefonen til PC-en over ditt eget nettverk. De passerer
-     ingen skytjeneste, ingen server, og ingenting hos oss. Vi mottar ingen data i det hele
-     tatt — det finnes ingen konto å opprette og ingenting å logge på.</p>
-  <p>Programmet får kun tilgang til den ene mappa du selv peker ut, og telefonen kan aldri lese
-     eller skrive utenfor den.</p>
-  <p><a href="personvern.html">Les hele personvernerklæringen</a>.</p>
+  <h2 data-t="h_pv">Personvern</h2>
+  <p data-t="pv1">Bildene dine sendes direkte fra telefonen til PC-en over ditt eget nettverk. De passerer ingen skytjeneste, ingen server, og ingenting hos oss. Vi mottar ingen data i det hele tatt — det finnes ingen konto å opprette og ingenting å logge på.</p>
+  <p data-t="pv2">Programmet får kun tilgang til den ene mappa du selv peker ut, og telefonen kan aldri lese eller skrive utenfor den.</p>
+  <p><a href="personvern.html" data-t="pv_lenke">Les hele personvernerklæringen</a>.</p>
 </main>
-</div>
-
-<div data-lang="en">
-<header>
-  <h1>Send to PC</h1>
-  <p>Send photos and files from your phone straight into a folder on your PC. No cloud, no account, nothing passing through a server we control.</p>
-  <div>
-    <span class="badge">Windows</span>
-    <span class="badge">Android</span>
-    <span class="badge">iPhone</span>
-  </div>
-</header>
-
-<main>
-  <h2>What it does</h2>
-  <ul>
-    <li><strong>Straight from phone to PC.</strong> Files travel across your own network, directly between the two devices. Nothing is uploaded anywhere.</li>
-    <li><strong>Folders that make sense.</strong> Type a registration number, an address, or an order number — the photos land in the right folder immediately. When several people send to the same job, each gets their own subfolder.</li>
-    <li><strong>Survives a dropped connection.</strong> If the phone loses the network halfway through a large video, the transfer continues where it left off instead of starting over.</li>
-    <li><strong>The PC verifies every file.</strong> No file becomes visible in the folder until its contents have been checked. You never get "done" on a file that didn't arrive intact.</li>
-    <li><strong>Only phones you let in.</strong> Pairing uses a one-time code shown on the PC screen. Lose a phone, remove it from the list, and it loses access immediately.</li>
-    <li><strong>13 languages.</strong> Norwegian, English, Swedish, Danish, Finnish, German, Dutch, Polish, Lithuanian, Ukrainian, Spanish, French and Italian.</li>
-  </ul>
-
-  <h2>Download</h2>
-  <p>The PC program receives the photos. The mobile apps are in progress and coming soon.</p>
-  <div class="links">
-    <a href="https://github.com/fantonaldapps-cmd/send-til-pc/releases/latest/download/SendTilPC-Windows.zip">Download for Windows</a>
-  </div>
-  <p style="text-align:center; color:#888; font-size:0.9em;">Android and iPhone coming soon.</p>
-
-  <div class="merk">
-    <strong>This is an early version.</strong> The Windows program and the Android app find
-    each other, pair, and transfer files with resume support. Sharing straight from the photo
-    gallery isn't in place yet — you open the app first and pick the photos there.
-  </div>
-
-  <h2>Getting started</h2>
-  <ul>
-    <li>Unpack the Windows folder and run <code>SendTilPC.exe</code>. No installation needed.</li>
-    <li>Choose the folder files should be saved into. <strong>Don't pick anything under Documents, Pictures or Desktop</strong> — Windows' ransomware protection blocks writing there without saying so. The program detects this and explains.</li>
-    <li>Answer <strong>yes</strong> when Windows asks about the firewall, for private networks.</li>
-    <li>Press "Pair a new phone" and type the six digits into the app on your phone.</li>
-  </ul>
-
-  <h2>Privacy</h2>
-  <p>Your photos are sent directly from the phone to the PC across your own network. They pass
-     through no cloud service, no server, and nothing of ours. We receive no data at all —
-     there is no account to create and nothing to sign in to.</p>
-  <p>The program only has access to the one folder you point it at, and the phone can never
-     read or write outside it.</p>
-  <p><a href="personvern.html">Read the full privacy policy</a>.</p>
-</main>
-</div>
 
 <footer>
   Send til PC — no.sendtilpc.app
 </footer>
 
+<script src="sprak.js"></script>
 <script>
-function setLang(lang) {
-  document.querySelectorAll('[data-lang]').forEach(function(el) {
-    el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+(function () {
+  var meny = document.getElementById("velgSprak");
+  var felt = [].slice.call(document.querySelectorAll("[data-t]"));
+
+  // Norsk hentes ut av HTML-en som allerede staar i sida. Da finnes den bare ett sted og
+  // kan ikke komme i utakt med seg selv.
+  T.nb = {};
+  felt.forEach(function (el) { T.nb[el.getAttribute("data-t")] = el.innerHTML; });
+
+  SPRAK.forEach(function (s) {
+    var valg = document.createElement("option");
+    valg.value = s[0];
+    valg.textContent = s[1];
+    meny.appendChild(valg);
   });
-  document.getElementById('btn-no').classList.toggle('active', lang === 'no');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-  localStorage.setItem('stp-lang', lang);
-}
-setLang(localStorage.getItem('stp-lang') || 'no');
+
+  function sett(kode) {
+    var ord = T[kode] || T.en;
+    felt.forEach(function (el) {
+      var n = el.getAttribute("data-t");
+      // Faller tilbake til engelsk hvis en noekkel mangler, slik at en glemt oversettelse
+      // gir lesbar tekst i stedet for et tomt felt.
+      el.innerHTML = ord[n] || T.en[n];
+    });
+    document.documentElement.lang = kode;
+    document.title = ord.navn;
+    meny.value = kode;
+    try { localStorage.setItem("stp-sprak", kode); } catch (e) {}
+  }
+
+  // Hva vi viser foerst: det brukeren valgte sist, ellers nettleserens eget sprak, ellers
+  // engelsk. Norsk som fast standard ville vaert feil for et produkt som skal selges i
+  // tretten land - en tysk kjoeper skal ikke moete norsk foerst.
+  function foersteValg() {
+    var lagret;
+    try { lagret = localStorage.getItem("stp-sprak"); } catch (e) {}
+    if (lagret && T[lagret]) return lagret;
+
+    var koder = SPRAK.map(function (s) { return s[0]; });
+    var oensket = navigator.languages || [navigator.language || ""];
+    for (var i = 0; i < oensket.length; i++) {
+      var to = String(oensket[i]).slice(0, 2).toLowerCase();
+      if (to === "no" || to === "nn" || to === "nb") return "nb";
+      if (koder.indexOf(to) !== -1) return to;
+    }
+    return "en";
+  }
+
+  meny.addEventListener("change", function () { sett(meny.value); });
+  sett(foersteValg());
+})();
 </script>
 
 </body>
